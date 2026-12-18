@@ -47,13 +47,27 @@ def conexion (Query):
     return cursor
 
 #Conexion de datos a de mantis
+import pyodbc
 
 def conect_Mantis():
-    conn = pymssql.connect(str(os.getenv('SERVERMANTIS')),
-                           str(os.getenv('USERMANTIS')),
-                           str(os.getenv('PASSWORDMANTIS')),
-                           str(os.getenv('DBMANTIS')))
-    return conn
+    """
+    Conecta a SQL Server 2014 usando ODBC.
+    Asegúrate de que tienes instalado el controlador ODBC adecuado (Driver 11, 13 o 17).
+    """
+    try:
+        conn = pyodbc.connect(
+            f"DRIVER={{SQL Server Native Client 11.0}};"  # Usa "ODBC Driver 13" o "ODBC Driver 17" si los tienes
+            f"SERVER={os.getenv('SERVERMANTIS')};"
+            f"DATABASE={os.getenv('DBMANTIS')};"
+            f"UID={os.getenv('USERMANTIS')};"
+            f"PWD={os.getenv('PASSWORDMANTIS')}",
+            autocommit=True
+        )
+        print("✅ Conexión exitosa a Mantis (SQL Server 2014)")
+        return conn
+    except pyodbc.Error as e:
+        print(f"❌ Error de conexión: {e}")
+        return None
     
 def conectMantis(query):
     cursor = conect_Mantis().cursor()

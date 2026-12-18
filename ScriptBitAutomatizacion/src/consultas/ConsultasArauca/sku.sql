@@ -1,5 +1,5 @@
 SELECT 
-CONCAT( TA.item,'{',TA.NameItem,'{RG{',TA.salpack,'{',TA.item,'{',TA.CodeG,'{A') 
+CONCAT( TA.item,'#',TA.NameItem,'#RG#',TA.salpack,'#',TA.item,'#',TA.CodeG,'#A') 
 from(
 select
 (replace(CONVERT(varchar, getdate(), 12), '/', '')) as EndDate,  + REPLACE(REPLACE(RTRIM(REPLACE(RTRIM(LTRIM(ISNULL(CAST(ArtFicTec AS VARCHAR(249)), ''))), '', '')), CHAR(13), ''), CHAR(10), '') as item ,

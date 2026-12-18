@@ -1,14 +1,14 @@
 select
 CONCAT(
-	n.NitIde + '{' +
-	n2.NitIde + '{'+
-	REPLACE(REPLACE(RTRIM(REPLACE(RTRIM(LTRIM(ISNULL(CAST(ArtFicTec AS VARCHAR(249)), ''))), '', '')), CHAR(13), ''), CHAR(10), '')+ '{' +
-	RTRIM(CAST(replace(CONVERT(varchar, facfec, 103) , '/', '')AS VARCHAR(249))) + '{'+
-	facnro + '{' +
-	ltrim(rtrim(str((k.KarUni  + (karcaj * karartemb))* case when factiptra = 'NCR' THEN -1 else 1 end)))+ '{',
+	n.NitIde + '#' +
+	n2.NitIde + '#'+
+	REPLACE(REPLACE(RTRIM(REPLACE(RTRIM(LTRIM(ISNULL(CAST(ArtFicTec AS VARCHAR(249)), ''))), '', '')), CHAR(13), ''), CHAR(10), '')+ '#' +
+	RTRIM(CAST(replace(CONVERT(varchar, facfec, 103) , '/', '')AS VARCHAR(249))) + '#'+
+	facnro + '#' +
+	ltrim(rtrim(str((k.KarUni  + (karcaj * karartemb))* case when factiptra = 'NCR' THEN -1 else 1 end)))+ '#',
 	ltrim(rtrim(str(case when factiptra = 'NCR' THEN karvaltotmendes *-1 ELSE karvaltotmendes END)))
- + '{' + ltrim(rtrim(str(case when factiptra = 'NCR' THEN 1 ELSE 0 END)))+ '{' + ltrim(rtrim(str(case when factiptra = 'NCR' THEN (karpre *(karuni +(karcaj * karartemb)))*-1 ELSE karpre END)))
- + '{A')
+ + '#' + ltrim(rtrim(str(case when factiptra = 'NCR' THEN 1 ELSE 0 END)))+ '#' + ltrim(rtrim(str(case when factiptra = 'NCR' THEN (karpre *(karuni +(karcaj * karartemb)))*-1 ELSE karpre END)))
+ + '#A')
 from
 	KARDEX K
 left join articulos a on
@@ -28,8 +28,8 @@ left join nit n2 on
 left join Cotizaciones1 ct on
 	ct.CotSec = k.FacSecRem
 where
-	year(facfec)= 2024
-	and month(facfec)= {1}
+	year(facfec)= 2026
+	and month(facfec)= '{0}'
 	and factiptra in('FDV', 'NCR')
 	AND FACEST = 'A'
 	and InvGruCod IN('3')

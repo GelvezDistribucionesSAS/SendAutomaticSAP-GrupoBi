@@ -1,5 +1,5 @@
 SELECT
-	T2.NitIde + '{' + v.VenNom + '{ {' + T2.NitIde
+	T2.NitIde + '#' + v.VenNom + '# #' + T2.NitIde
 FROM
 	MantisWebEv3.dbo.Vendedores v
 left join MantisWebEv3.dbo.Nit T2 on
@@ -21,6 +21,6 @@ WHERE
 	WHERE
 		t4.FacTipTra in ('FDV','NCR')
 		AND t4.FacEst = 'A'
-		AND year(facfec)= 2024 AND month(facfec) = {1}
+		AND year(facfec)= 2026 AND month(facfec) = {0}
 				AND t4.FacVenCod = V.VenCod
 				AND t3.InvGruCod IN ('3'))<> 0

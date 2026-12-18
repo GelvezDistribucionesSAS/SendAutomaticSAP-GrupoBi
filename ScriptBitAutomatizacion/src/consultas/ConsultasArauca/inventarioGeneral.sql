@@ -13,7 +13,7 @@ SELECT
 		f.FacSec = k.FacSec
 	WHERE
 	f.FacFec BETWEEN '20200101' and '{1}'
-		AND k.SubBodSucCCSec = 2
+		AND k.SubBodSucCCSec in (2,8)
 		and f.facest = 'A'
 		and artsec = a.artsec
 	group by

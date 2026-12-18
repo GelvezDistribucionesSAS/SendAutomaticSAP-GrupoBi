@@ -18,21 +18,21 @@ class CDTExtract:
         self.DateForma = DateForma
         self.StartDate = StartDate
 
-    # def salesCDTArauca (self):
-    #     global salesData
-    #     DataJson = extracJSON("cdtStructureSaleArauca.json")
-    #     print("Sale Arauca")
-    #     for i in DataJson:
-    #         print(i)
-    #         text = ConverText.converGeneralText(DataJson[i]["NameFiles"],rutaCDT,
-    #                                             DataJson[i]["CodCliente"],
-    #                                             DataJson[i]["CodSede"],self.DateYear,
-    #                                             DataJson[i]["InvGruCod"])
-    #         dataSales = conectMantis(text)
-    #         dataSales = PasarArreglo(dataSales)
-    #         salesData.append(dataSales)
+    def salesCDTArauca (self):
+        global salesData
+        DataJson = extracJSON("cdtStructureSaleArauca.json")
+        print("Sale Arauca")
+        for i in DataJson:
+            print(i)
+            text = ConverText.converGeneralText(DataJson[i]["NameFiles"],rutaCDT,
+                                                DataJson[i]["CodCliente"],
+                                                DataJson[i]["CodSede"],self.DateYear,
+                                                DataJson[i]["InvGruCod"])
+            dataSales = conectMantis(text)
+            dataSales = PasarArreglo(dataSales)
+            salesData.append(dataSales)
         
-    def salesCDTSAP(self):
+    """ def salesCDTSAP(self):
         global salesData
         DataJson = extracJSON("cdtSaleSAP.json")
         print("Sale SAP")
@@ -48,23 +48,23 @@ class CDTExtract:
                                                 self.StartDate, self.DateEnd)                                              
             dataSales = conexion(text)
             dataSales = PasarArreglo(dataSales)
-            salesData.append(dataSales)      
+            salesData.append(dataSales)       """
     
-    # def inventoryCDTArauca(self):
-    #     global inventoryData
-    #     DataJson = extracJSON("inventoryArauca.json")
-    #     print("inventory Arauca")
-    #     for i in DataJson:
-    #         print(i)
-    #         text = ConverText.converGeneralText(DataJson[i]["NameFiles"],rutaCDT,
-    #                                             DataJson[i]["CodCliente"],
-    #                                             DataJson[i]["CodSede"],self.DateForma,
-    #                                             DataJson[i]["InvGruCod"], self.DateEnd)
-    #         dataSales = conectMantis(text)
-    #         dataSales = PasarArreglo(dataSales)
-    #         inventoryData.append(dataSales)
+    def inventoryCDTArauca(self):
+        global inventoryData
+        DataJson = extracJSON("inventoryArauca.json")
+        print("inventory Arauca")
+        for i in DataJson:
+            print(i)
+            text = ConverText.converGeneralText(DataJson[i]["NameFiles"],rutaCDT,
+                                                DataJson[i]["CodCliente"],
+                                                DataJson[i]["CodSede"],self.DateForma,
+                                                DataJson[i]["InvGruCod"], self.DateEnd)
+            dataSales = conectMantis(text)
+            dataSales = PasarArreglo(dataSales)
+            inventoryData.append(dataSales)
 
-    def inventoryCDTDAP(self):
+    """def inventoryCDTDAP(self):
         global inventoryData
         DataJson = extracJSON("inventorySAP.json")
         print("Sale SAP")
@@ -79,17 +79,17 @@ class CDTExtract:
                                                 self.DateEnd)
             dataSales = conexion(text)
             dataSales = PasarArreglo(dataSales)
-            inventoryData.append(dataSales) 
+            inventoryData.append(dataSales)  """
 
     def ExecutorSales(self):
         global salesData 
         global inventoryData
-        # self.salesCDTArauca()
-        self.salesCDTSAP()
+        self.salesCDTArauca()
+        #self.salesCDTSAP()
         GuardarTextoCDT(salesData,RutaGlobal+CDT_Kimberly+f'Ventas_{self.DateEnd}.txt')
         print("----Se Genero Ventas----------")
-        # self.inventoryCDTArauca()
-        self.inventoryCDTDAP()
+        self.inventoryCDTArauca()
+        #self.inventoryCDTDAP()
         GuardarTextoCDT(inventoryData,RutaGlobal+CDT_Kimberly+f'Inventario_{self.DateEnd}.txt')
         print("----Se Genero Inventario------")
         sendFTPCDT(os.getenv("CDTHOST"), os.getenv("CDTUSER"), os.getenv("CDTPASSWORD") ,RutaGlobal, CDT_Kimberly,f'Ventas_{self.DateEnd}.txt')

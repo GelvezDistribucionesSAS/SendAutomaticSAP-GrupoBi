@@ -1,12 +1,14 @@
 #Modulos a importar
 from .EjecutorPorCasa import GenerateFiles
 from .VariablesGlobales import *
-from .Comprimir import Comprimir01, LimpiarRuta , ComprimirNestle, compress_total
+from .Comprimir import Comprimir01, LimpiarRuta , ComprimirNestle, compress_total, ComprimirEdgewell
 from time import time
 from .ModuloFtp import send_FTP
 import os
 import dotenv
 from .ExtractCDT import CDTExtract
+from time import time
+from datetime import datetime, timedelta
 dotenv.load_dotenv()
 
 
@@ -89,19 +91,23 @@ condiciòn: Define el llamado desde el diccionario a que casa pertene  la consul
         LimpiarRuta(RutaGlobal + oc_NESTLE_213563 )
         send_FTP(ns.userFTP,ns.password,RutaGlobal,ns.house_route,NestleOcana.format(enter)) 
     
-    def cucuta_edgewell():
-        be = GenerateFiles(cu_EDGEWELL_209759, 156, os.getenv('USEREDGEWELLCUCUTA'), os.getenv('PASSWORDEDGEWELLCUCUTA'), '006,030,011', 'HBTGELVEZ_CUCUTA',varData, monht, datefin)
-        be.output_municipality()
-        be.output_customers()
-        be.output_business_type()
-        be.output_inventory()
-        be.output_products()
-        be.output_sales()
-        be.output_sellers()
-        be.output_totals()
-        Comprimir01(be.house_route, EdgewellCucuta.format(enter))
+    def aracua_edgewell():
+        be = GenerateFiles(cu_EDGEWELL_209759, 156, os.getenv('USEREDGEWELLCUCUTA'), os.getenv('PASSWORDEDGEWELLCUCUTA'), '006,030,011', 'HBTGELVEZ_CUCUTA',varData, mes, datefin)
+        be.customerAbako()
+        be.cityAbako()
+        be.neighborhoodAbako()
+        be.inventoryAbako()
+        be.invoicesAbako()
+        be.routesAbako()
+        be.skuAbako()
+        be.businessTypeAbako()
+        be.controlTotalAbako()
+        be.sellersAbako()
+        be.salesAbako()
+        be.supervisorsAbako()
+        ComprimirEdgewell(be.house_route, EdgewellCucuta.format(enter))
         LimpiarRuta(RutaGlobal + be.house_route)
-        send_FTP(be.userFTP,be.password,RutaGlobal,be.house_route,EdgewellCucuta.format(enter))
+        #send_FTP(be.userFTP,be.password,RutaGlobal,be.house_route,EdgewellCucuta.format(enter))
     
     def cucuta_energizer():
         be = GenerateFiles(cu_ENERGIZER_210760, 151, os.getenv('USERCUCUTAENERGIZER'), os.getenv('PASSWORDCUCUTAENERGIZER'), '006', 'HBTGELVEZ_CUCUTA',varData, monht, datefin)
@@ -178,7 +184,7 @@ condiciòn: Define el llamado desde el diccionario a que casa pertene  la consul
         
 
     def cucuta_colgate():
-        be = GenerateFiles(cu_COLGATE_210973, 150, os.getenv('USERCOLGATECUCUTA'), os.getenv('PASSWORDCOLGATECUCUTA'), '006,030', 'HBTGELVEZ_CUCUTA',varData, monht, datefin)
+        be = GenerateFiles(cu_COLGATE_210973, 150, os.getenv('USERCOLGATECUCUTA'), os.getenv('PASSWORDCOLGATECUCUTA'), '006,030', 'HBTGELVEZ_CUCUTA',varData,mes, datefin)
         #print(mes, año)
         be.output_municipality()
         be.output_customers_colgate()
@@ -384,6 +390,20 @@ condiciòn: Define el llamado desde el diccionario a que casa pertene  la consul
         Comprimir01(a.house_route,JGBArauca.format(enter))
         LimpiarRuta(RutaGlobal+a.house_route)
         send_FTP(a.userFTP, a.password, RutaGlobal, a.house_route, JGBArauca.format(enter))
+
+    def belleza_Arauca():
+        a = GenerateFiles(ara_BELLEZA_211780,5,os.getenv('USERBELLEZARAUCA'), os.getenv('PASSWORDBELLEZARAUCA'),'NullStore','HBTGELVEZ_CUCUTA',varData, mes, datefin)
+        a.customerArauca()
+        a.iventoryArauca()
+        a.skuArauca()
+        a.typeBussionesArauca()
+        a.controlTotalArauca()
+        a.salesArauca()
+        a.sellersArauca()
+        a.output_municipality()
+        Comprimir01(a.house_route,bellezaArauca.format(enter))
+        LimpiarRuta(RutaGlobal+a.house_route)
+        send_FTP(a.userFTP, a.password, RutaGlobal, a.house_route, bellezaArauca.format(enter))       
 
 
 

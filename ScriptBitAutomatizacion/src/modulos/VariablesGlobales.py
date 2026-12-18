@@ -2,6 +2,10 @@
 from datetime import date , timedelta, datetime
 import selectors, sys
 
+import sys
+import time
+
+
 """ Este modulo contiene todas las rutas de direcctorios junto con las variables que se van a utilizar de manera continua.
 -Archivos de extracción
 -Nombre de archivos Nuevos
@@ -16,11 +20,11 @@ import selectors, sys
 #########################################################################################
 ###########Ruta de productiva ###################
 #Definción de rutas globales
-RutaGlobal = "/home/Info/GrupoBit/"
+RutaGlobal = "C:/download-2025.3.17_11.50.53-root-(192.168.0.166)/SendAutomaticSAP-GrupoBi/resultado/"
 #Rutas de consulta sql de SalidaData
-rutaBase ="/proyectoBit/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/ConsultasCucuta/"
-rutaArauca ="/proyectoBit/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/ConsultasArauca/"
-rutaCDT = "/proyectoBit/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/CDTQuery/"
+rutaBase ="C:/download-2025.3.17_11.50.53-root-(192.168.0.166)/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/ConsultasCucuta/"
+rutaArauca ="C:/download-2025.3.17_11.50.53-root-(192.168.0.166)/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/ConsultasArauca/"
+rutaCDT = "C:/download-2025.3.17_11.50.53-root-(192.168.0.166)/SendAutomaticSAP-GrupoBi/ScriptBitAutomatizacion/src/consultas/CDTQuery/"
 #RutaBaseGran = "/GrupoBit/GrupoBit/ScriptBitAutomatizacion/src/consultas/ConsultasGranDistribuidor"
 ###########################################################################################
 #Importación de Diccionarios
@@ -43,6 +47,7 @@ SELLIN = 'SellIn.txt'
 data = [CLIENTES,INVENTARIO,MUNICIPIOS,SKU,TIPOSNEGOCIOS,TOTALES,VENDEDORES,VENTAS]
 dataNestle = [CLIENTES,INVENTARIO,MUNICIPIOS,SKU,TIPOSNEGOCIOS,TOTALES,VENDEDORES,VENTAS,BARRIOS]
 dataTotal = [CLIENTES,INVENTARIO,MUNICIPIOS,SKU,TIPOSNEGOCIOS,TOTALES,VENDEDORES,VENTAS,BARRIOS]
+dataEdgewell = ['Barrios.txt', 'Clientes.txt', 'Inventario.txt', 'Listado_de_Facturas.txt', 'Municipios.txt', 'Rutas.txt', 'SKU.txt', 'Supervisores.txt', 'Tipo_de_Negocio.txt', 'Totales_de_Control.txt', 'Vendedores.txt', 'Ventas.txt']
 #Nombre Globales Unicaciones
 Belleza = "BELLEZAEXPRESS_210795/"
 CAL_PAÑ_KIMBERLY_210541 = "CAL_PAÑ_KIMBERLY_210541/"
@@ -68,10 +73,11 @@ CDT_Kimberly = 'CDT_Kimberly/'
 cu_UNILEVER_213575 = 'CUC_UNILEVER_213575/'
 gir_UNILEVER_213576 = 'GIR_UNILEVER_213576/'
 ara_UNILEVER_213577 = 'ARA_UNILEVER_213577/'
+ara_BELLEZA_211780 = 'ARA_BELLEZA_211780/'
 
 #Entrada de movimiento de fecha 
 VarDateSQL= " ADD_DAYS(LAST_DAY(ADD_MONTHS(CURRENT_DATE, -{})),+1) AND ADD_DAYS(TO_VARCHAR(CURRENT_DATE,'YYYYMMDD'), -1 )"
-Date  = date.today() - timedelta(days= 1)
+Date  = date.today() #- timedelta(days= 1)
 mesDate = Date.month
 #Define el inicio del mes
 def month_start_control():
@@ -80,23 +86,32 @@ def month_start_control():
         return 2
     else:
         return 1
+
+if sys.platform == "win32":
+    import msvcrt
+else:
+    import select
       
 def timed_input(prompt="", timeout=5) -> int:
-    sel = selectors.DefaultSelector()
-    sel.register(sys.stdin, selectors.EVENT_READ, input)
+    """
+    Espera la entrada del usuario con un tiempo límite.
+    Si el usuario no introduce nada en el tiempo especificado, devuelve 0.
+    Compatible con Windows y Linux.
+    """
+    print(prompt, end="", flush=True)
 
-    respuesta = None
-    print(prompt, end="")
-    events = sel.select(timeout=timeout)
-    try:
-        if events:
-            respuesta = input()
-        else:
-            respuesta = 0
-            return respuesta
-    except EOFError :
-        return 0
-    
+    if sys.platform == "win32":
+        start_time = time.time()
+        while time.time() - start_time < timeout:
+            if msvcrt.kbhit():  # Detecta si hay una tecla presionada
+                return input()  # Captura la entrada completa
+            time.sleep(0.1)  # Pequeña pausa para evitar uso excesivo de CPU
+        return 0  # Retorna 0 si el usuario no ingresó nada
+    else:
+        sel = select.select([sys.stdin], [], [], timeout)
+        if sel[0]:  # Si hay datos en stdin, los lee
+            return input()
+        return 0  # Si no hubo entrada en el tiempo límite, retorna 0
 
 
 def control():
@@ -110,7 +125,7 @@ def control():
         mes = str(Date.strftime("%m"))
         years = str(Date.strftime("%Y"))
         InvetoryValidor = "CURRENT_DATE,-{0}".format(month_start_control())
-        datefin = datetime.now()- oneDay
+        datefin = datetime.now()
         dateinit = datefin.replace(day= 1)
         dateformat = datefin.strftime("%d/%m/%Y")
         print(enter)
@@ -119,11 +134,26 @@ def control():
         return VarFormat, InvetoryValidor, enter , mes, years, datefin.strftime("%Y%m%d"), dateinit.strftime("%Y%m%d"), dateformat
     else: 
         dateinit = input('Fecha incial: ')
+        if '-' in dateinit and len(dateinit.split('-')[0]) == 2:
+            p = dateinit.split('-')
+            dateinit = p[2] + p[1] + p[0]
+        elif '/' in dateinit and len(dateinit.split('/')[0]) == 2:
+            p = dateinit.split('/')
+            dateinit = p[2] + p[1] + p[0]
+            
         datefin = input('Fecha Final: ')
+        if '-' in datefin and len(datefin.split('-')[0]) == 2:
+            p = datefin.split('-')
+            datefin = p[2] + p[1] + p[0]
+        elif '/' in datefin and len(datefin.split('/')[0]) == 2:
+            p = datefin.split('/')
+            datefin = p[2] + p[1] + p[0]
+            
         dateformat = input("Ingresar fecha final dia/mes/año: ")
         VarFormat = "'{}' AND '{}'".format(dateinit, datefin )
         enter = datefin[0:4]+'6'+datefin[4:8]
         InvetoryValidor = "CURRENT_DATE,-{0}".format(1)
+        mes = input('mes: ')
         return VarFormat, InvetoryValidor, enter, mes, years, datefin, dateinit, dateformat
 #Estructura de nombres de casa para salidad de archivos comprimidos
 #################### Cucuta ##########################################
@@ -157,5 +187,6 @@ totalGelvez = 'GELVEZ_212401_{}.zip'
 brinsaArauca = 'BRINSA_213173_{}.zip'
 JGBArauca = 'JGB_213376_{}.zip'
 unileverArauca = 'UNILEVER_213577_{}.zip'
+bellezaArauca = 'BELLEZAEXPRESS_211780_{}.zip'
 
        

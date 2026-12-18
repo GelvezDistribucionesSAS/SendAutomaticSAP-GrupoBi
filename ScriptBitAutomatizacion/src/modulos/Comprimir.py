@@ -76,3 +76,21 @@ def compress_total(HomeFolder,NameHome):
         DataCompress.close()
 
     DataCompress.close()
+
+
+def ComprimirEdgewell(HomeFolfer,NameHome):
+    try: 
+        import zlib
+        compression = zipfile.ZIP_DEFLATED
+    except:
+        compression = zipfile.ZIP_DEFLATED
+    DataCompress = zipfile.ZipFile(RutaGlobal+HomeFolfer+NameHome, mode='w')
+    from .VariablesGlobales import dataEdgewell
+    try:
+        for datos in dataEdgewell:
+            DataCompress.write(os.path.join(RutaGlobal+HomeFolfer)+datos,arcname=datos, compress_type= compression)
+        print("Compreción Finalizada del archivo ", NameHome )
+    finally:
+        DataCompress.close()
+
+    DataCompress.close()

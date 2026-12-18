@@ -31,39 +31,39 @@ SELECT
 	T6."GroupCode" ) AS "Clientes"
 --	DOCUMENTO
 FROM
-	{2}."OINV" T1
+	"{2}"."OINV" T1
 INNER JOIN
-	{2}."INV1" T2
+	"{2}"."INV1" T2
 		ON T1."DocEntry" = T2."DocEntry"
 INNER JOIN
-	{2}."INV12" T3
+	"{2}"."INV12" T3
 		ON T1."DocEntry" = T3."DocEntry"
 INNER JOIN
-	{2}."NNM1" T4
+	"{2}"."NNM1" T4
 		ON T1."Series" = T4."Series"
 --	CLIENTE
 INNER JOIN
-	{2}."OCRD" T5
+	"{2}"."OCRD" T5
 		ON T1."CardCode" = T5."CardCode"
 INNER JOIN
-	{2}."OCRG" T6
+	"{2}"."OCRG" T6
 		ON T5."GroupCode" = T6."GroupCode"
 --	PRODUCTO
 INNER JOIN
-	{2}."OITM" T7
+	"{2}"."OITM" T7
 		ON T2."ItemCode" = T7."ItemCode"
 INNER JOIN
-	{2}."OITB" T8
+	"{2}"."OITB" T8
 		ON T7."ItmsGrpCod" = T8."ItmsGrpCod"
 LEFT JOIN
-	{2}."@GD_SUBGRUPO" T9
+	"{2}"."@GD_SUBGRUPO" T9
 		ON T7."U_GD_SubGrupo" = T9."Code"
 LEFT JOIN
-	{2}."@GD_FAMPRODUCTOS" T10
+	"{2}"."@GD_FAMPRODUCTOS" T10
 		ON T7."U_GD_FamProducto" = T10."Code"
 --	VENDEDOR
 INNER JOIN
-	{2}."OSLP" T11
+	"{2}"."OSLP" T11
 		ON T1."SlpCode" = T11."SlpCode"
 WHERE
 
@@ -106,39 +106,39 @@ SELECT
 	T6."GroupCode" ) AS "Clientes"
 --	DOCUMENTO
 FROM
-	{2}."ORIN" T1
+	"{2}"."ORIN" T1
 INNER JOIN
-	{2}."RIN1" T2
+	"{2}"."RIN1" T2
 		ON T1."DocEntry" = T2."DocEntry"
 INNER JOIN
-	{2}."RIN12" T3
+	"{2}"."RIN12" T3
 		ON T1."DocEntry" = T3."DocEntry"
 INNER JOIN
-	{2}."NNM1" T4
+	"{2}"."NNM1" T4
 		ON T1."Series" = T4."Series"
 --	CLIENTE
 INNER JOIN
-	{2}."OCRD" T5
+	"{2}"."OCRD" T5
 		ON T1."CardCode" = T5."CardCode"
 INNER JOIN
-	{2}."OCRG" T6
+	"{2}"."OCRG" T6
 		ON T5."GroupCode" = T6."GroupCode"
 --	PRODUCTO
 INNER JOIN
-	{2}."OITM" T7
+	"{2}"."OITM" T7
 		ON T2."ItemCode" = T7."ItemCode"
 INNER JOIN
-	{2}."OITB" T8
+	"{2}"."OITB" T8
 		ON T7."ItmsGrpCod" = T8."ItmsGrpCod"
 LEFT JOIN
-	{2}."@GD_SUBGRUPO" T9
+	"{2}"."@GD_SUBGRUPO" T9
 		ON T7."U_GD_SubGrupo" = T9."Code"
 LEFT JOIN
-	{2}."@GD_FAMPRODUCTOS" T10
+	"{2}"."@GD_FAMPRODUCTOS" T10
 		ON T7."U_GD_FamProducto" = T10."Code"
 --	VENDEDOR
 INNER JOIN
-	{2}."OSLP" T11
+	"{2}"."OSLP" T11
 		ON T1."SlpCode" = T11."SlpCode"
 WHERE
 

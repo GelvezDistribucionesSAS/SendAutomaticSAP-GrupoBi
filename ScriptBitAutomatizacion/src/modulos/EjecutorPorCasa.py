@@ -135,54 +135,63 @@ class GenerateFiles(ReadSQL):
 
 #Salida de colgate
     def output_inventory_colgate(self):
-        text =self.read_inventory_colgate().format(self.number_house, self.store, self.schemeDB, self.datefin)
-        data = conexion(text.replace('#','{'))
+        #text =self.read_inventory_colgate().format(self.number_house, self.store, self.schemeDB, self.datefin)
+        #data = conexion(text.replace('#','{'))
+        data = []
         conect_Mantis()
         #Generar Arauca
         text = self.read_inventory_arauca()
         text = text.format(self.datefin)
+        
         data2 = conectMantis(text.replace('#','{'))
-        result = np.concatenate((np.array(data.fetchall()),np.array(data2)), axis=None)
+        result = np.concatenate((np.array(data),np.array(data2)), axis=None)
         GuardarTexto(result, os.path.join(RutaGlobal, self.house_route + INVENTARIO))
         print('Se Genero: ' + INVENTARIO)
 
     def output_customers_colgate(self):
-        text =self.read_customers().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
-        data = conexion(text.replace('#','{'))
+        #text =self.read_customers().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
+        #data = conexion(text.replace('#','{'))
+        data = []
         #generar arauca
         text = self.read_customers_arauca()
         data2 = conectMantis(text)
-        result = np.concatenate((np.array(data.fetchall()),np.array(data2)), axis=None)
+        result = np.concatenate((np.array(data),np.array(data2)), axis=None)
         GuardarTexto(result,os.path.join(RutaGlobal,self.house_route + CLIENTES))
         print('Se genero: ' + CLIENTES)
     
     def output_product_colgate(self):
-        text = self.read_product_colgate().format(self.number_house, self.store, self.DateEnter)
-        data = conexion(text.replace('#','{'))
+        #text = self.read_product_colgate().format(self.number_house, self.store, self.DateEnter)
+        #data = conexion(text.replace('#','{'))
+        data = []
         #Enerar arauca
         text = self.read_sku_arauca()
-        data2 = conectMantis(text)
-        result = np.concatenate((np.array(data.fetchall()),np.array(data2)), axis= None)
+        print(self.datefin)
+        text = text.format(self.datefin)
+        data2 = conectMantis(text.replace('#','{'))
+        result = np.concatenate((np.array(data),np.array(data2)), axis= None)
         GuardarTexto(result, os.path.join(RutaGlobal, self.house_route + SKU))
         print('Se Genero: ' + SKU)
 
     def output_sales_colgate(self):
-        text = self.read_sales_colgate().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
-        data = conexion(text.replace('#','{'))
+        #text = self.read_sales_colgate().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
+        #data = conexion(text.replace('#','{'))
+        data = []
         #Generar Arauca
         text = self.read_sales_arauca()
-        data2 = conectMantis(text)
-        result = np.concatenate((np.array(data.fetchall()),np.array(data2)),axis=None)
+        text = text.format(self.monthd)
+        data2 = conectMantis(text.replace('#','{'))
+        result = np.concatenate((np.array(data),np.array(data2)),axis=None)
         GuardarTexto(result, os.path.join(RutaGlobal, self.house_route + VENTAS))
         print('Se Genero: '+ VENTAS)
     #Total control Colgate
     def output_totales_colgate(self):
-        text = self.read_totales_arauca().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
-        data = conexion(text.replace('#','{'))
-        data = PasarArreglo(data.fetchall())
+        #text = self.read_totales_arauca().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
+        #data = conexion(text.replace('#','{'))
+        data = []
+        data = PasarArreglo(data)
         #Generar Arauca
         text = self.read_control_arauca()
-        data2 = conectMantis(text)
+        data2 = conectMantis(text.format(self.monthd))
         data2 = PasarArreglo(data2)
         result = float(0) + float(data2[0])
         print(result)
@@ -191,22 +200,25 @@ class GenerateFiles(ReadSQL):
         print('Se Genero: '+ TOTALES)
     #Generar vendedores
     def output_sellers_colgate(self):
-        text = self.read_sellers().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
-        data = conexion(text.replace('#','{'))
+        #text = self.read_sellers().format(self.number_house, self.store, self.schemeDB, self.DateEnter)
+        #data = conexion(text.replace('#','{'))
         #Generar  vendedores
+        data = []
         text = self.read_sellers_arauca()
-        data2 = conectMantis(text)
-        result = np.concatenate((np.array(data.fetchall()),np.array(data2)), axis= None)
+        text = text.format(self.monthd)
+        data2 = conectMantis(text.replace('#','{'))
+        result = np.concatenate((np.array(data),np.array(data2)), axis= None)
         GuardarTexto(result, os.path.join(RutaGlobal, self.house_route + VENDEDORES))
         print('Se Genero: ' + VENDEDORES)
     #Generar tipo negocio
     def output_business_type_colgate(self):
-        text = self.read_business_type().format(self.schemeDB)
-        data = conexion(text.replace('#','{'))
+        #text = self.read_business_type().format(self.schemeDB)
+        #data = conexion(text.replace('#','{'))
         #generar tipo matis
+        data= []
         text = self.read_TypeBussiones_arauca()
         data2 = conectMantis(text)
-        result = np.concatenate((np.array(data.fetchall()), np.array(data2)), axis= None)
+        result = np.concatenate((np.array(data), np.array(data2)), axis= None)
         GuardarTexto(result,os.path.join(RutaGlobal, self.house_route + TIPOSNEGOCIOS))
         print('Se Genero: ' + TIPOSNEGOCIOS)
     
@@ -345,10 +357,96 @@ class GenerateFiles(ReadSQL):
         GuardarTexto(data,os.path.join(RutaGlobal,self.house_route + VENTAS))
         print("Se Genero: " + VENTAS)
     
-    
-    
+    # Salidas para ABAKO (Aracua Edgewell)
+    def customerAbako(self):
+        text = ConverText.converTextFormatSQLArauca('clienteabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre{FechaIngreso{Nit{Direccion{telefono{RepresentanteLegal{CodigoMunicipio{CodigoTipoNegocio{Estrato{CodigoBarrio{CodigoSectorDANE{NombreSectorDANE{CodigoZonaVenta{Longitud{Latitud{DireccionEnvio")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Clientes.txt'))
+        print('Se Genero: Clientes.txt')
 
+    def cityAbako(self):
+        text = ConverText.converTextFormatSQLArauca('ciudabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Municipios.txt'))
+        print('Se Genero: Municipios.txt')
+        
+    def neighborhoodAbako(self):
+        text = ConverText.converTextFormatSQLArauca('barriosabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre{CodigoMunicipio")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Barrios.txt'))
+        print('Se Genero: Barrios.txt')
 
+    def inventoryAbako(self):
+        text = ConverText.converTextFormatSQLArauca('Inventarioabako.sql', self.datefin)
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Fecha{CodigoProducto{Cantidad{UnidaddeMedida{CodigoSede{NombreSede")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Inventario.txt'))
+        print("Se Genero: Inventario.txt")
+        
+    def invoicesAbako(self):
+        text = ConverText.converTextFormatSQLArauca('Listado_facturas_abako.sql', self.monthd)
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "CodigoCliente{CodigoVendedor{Fecha{NumeroDocumento{ValorTotalFactura{ValorFacturadoCasaComercial{CodigoSede{NombreSede{DireccionEnvio")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Listado_de_Facturas.txt'))
+        print('Se Genero: Listado_de_Facturas.txt')
 
+    def routesAbako(self):
+        text = ConverText.converTextFormatSQLArauca('Rutasabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "CodigoVendedor{CodigoCliente{Mes{DiaSemana{Frecuencia{CodigoSede{NombreSede{DireccionEnvio")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Rutas.txt'))
+        print('Se Genero: Rutas.txt')
 
+    def skuAbako(self):
+        text = ConverText.converTextFormatSQLArauca('skubaako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre{TipoReferencia{TipoUnidad{CodigoBarras{Compania{NombreCompania{CodigoCompania{CodigoMarca{Marca{CodigoLinea{NombreLinea{CodigoCategoria{NombreCategoria{CodigoSegmento{NombreSegmento{CodigoSubsegmento{NombreSubsegmento{FactorConversionUnidad")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'SKU.txt'))
+        print('Se Genero: SKU.txt')
 
+    def businessTypeAbako(self):
+        text = ConverText.converTextFormatSQLArauca('TipoNegocioabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Tipo_de_Negocio.txt'))
+        print('Se Genero: Tipo_de_Negocio.txt')
+
+    def controlTotalAbako(self):
+        text = ConverText.converTextFormatSQLArauca('totalcontrolabako.sql', self.monthd)
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "DescriptorTotal{Valor")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Totales_de_Control.txt'))
+        print('Se Genero: Totales_de_Control.txt')
+
+    def sellersAbako(self):
+        text = ConverText.converTextFormatSQLArauca('vendedoresabako.sql')
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "Codigo{Nombre{Ubicacion{Cedula{CodigoSupervisor")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Vendedores.txt'))
+        print('Se Genero: Vendedores.txt')
+
+    def salesAbako(self):
+        text = ConverText.converTextFormatSQLArauca('ventasabako.sql', self.monthd)
+        data = conectMantis(text)
+        data = PasarArreglo(data)
+        data.insert(0, "CodigoCliente{CodigoVendedor{CodigoProducto{Fecha{NumeroDocumento{Cantidad{ValorTotalItemVendido{Tipo{Costo{UnidaddeMedida{NumeroUnicodePedido{CodigoSede{NombreSede{DireccionEnvio")
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Ventas.txt'))
+        print('Se Genero: Ventas.txt')
+
+    def supervisorsAbako(self):
+        data = ['Codigo{Nombre', '9999{LINDA ISAMAR PIFFANO RIVERA']
+        GuardarTexto(data, os.path.join(RutaGlobal, self.house_route + 'Supervisores.txt'))
+        print('Se Genero: Supervisores.txt')
